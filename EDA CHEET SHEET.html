@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EDA Interview Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #e8186d;
+    --pink-light: #fdf0f5;
+    --pink-mid: #fce4ef;
+    --blue: #1565c0;
+    --green: #2e7d32;
+    --orange: #e65100;
+    --purple: #6a1b9a;
+    --teal: #00695c;
+    --bg: #ffffff;
+    --bg-alt: #f9f9fb;
+    --bg-code: #f5f5f7;
+    --border: #e8e8ee;
+    --text: #1a1a2e;
+    --text-muted: #5a5a72;
+    --header-bg: #1a1a2e;
+    --table-head: #f0f0f5;
+    --table-stripe: #fafafa;
+    --tag-bg: #fff0f7;
+    --tag-border: #f4a;
+    --badge-green: #e8f5e9;
+    --badge-green-text: #2e7d32;
+    --badge-blue: #e3f2fd;
+    --badge-blue-text: #1565c0;
+    --badge-orange: #fff3e0;
+    --badge-orange-text: #e65100;
+    --badge-purple: #f3e5f5;
+    --badge-purple-text: #6a1b9a;
+    --badge-teal: #e0f2f1;
+    --badge-teal-text: #00695c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--header-bg);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--pink);
+  }
+  .site-header h1 {
+    font-family: 'Syne', sans-serif;
+    color: #fff;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .site-header h1 span { color: var(--pink); }
+  .header-badge {
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-pills a {
+    color: #b0b8d0;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #2e3250;
+    transition: all 0.2s;
+  }
+  .nav-pills a:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+  /* ── PIPELINE BANNER ── */
+  .pipeline {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .pipe-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pipe-step.bronze { background: #fff8e1; color: #f57f17; border: 1.5px solid #ffe082; }
+  .pipe-step.silver { background: #f5f5f5; color: #546e7a; border: 1.5px solid #cfd8dc; }
+  .pipe-step.gold   { background: #fffde7; color: #f9a825; border: 1.5px solid #fff176; }
+  .pipe-arrow { color: var(--pink); font-size: 1.2rem; margin: 0 10px; font-weight: 700; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1400px; margin: 0 auto; padding: 36px 48px 80px; }
+
+  /* ── SECTION TITLES ── */
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--pink);
+    border-bottom: 2px solid var(--pink);
+    padding-bottom: 8px;
+    margin: 48px 0 24px;
+    letter-spacing: 0.01em;
+    scroll-margin-top: 130px;
+  }
+  .section-title .section-num {
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .subsection-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 32px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .subsection-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── DESCRIPTION BOX ── */
+  .desc {
+    background: var(--bg-alt);
+    border-radius: 8px;
+    padding: 13px 18px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--bg-code);
+    border-left: 4px solid var(--pink);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.85;
+    margin: 10px 0 18px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw  { color: var(--pink);   font-weight: 600; }  /* keywords / methods */
+  .fn  { color: var(--blue);   font-weight: 600; }  /* functions */
+  .str { color: var(--green);  }                     /* strings */
+  .num { color: var(--orange); }                     /* numbers */
+  .cmt { color: #888;          font-style: italic; } /* comments */
+  .cls { color: var(--purple); font-weight: 600; }  /* classes */
+  .prm { color: var(--teal);   }                     /* params */
+
+  /* ── OUTPUT TABLES ── */
+  .output-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 18px;
+    font-size: 0.84rem;
+  }
+  .output-table th {
+    background: var(--table-head);
+    font-weight: 600;
+    padding: 9px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    color: var(--text);
+  }
+  .output-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .output-table tr:nth-child(even) td { background: var(--table-stripe); }
+  .output-table tr:last-child td { border-bottom: none; }
+
+  /* ── TWO COLUMN GRID ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 8px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 8px; }
+  @media (max-width: 900px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+  /* ── CARD ── */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    background: var(--bg);
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: inline-block;
+  }
+
+  /* ── WHEN-TO-USE BOX ── */
+  .when-box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+  }
+  .when-box.green  { background: var(--badge-green);  border-left: 4px solid var(--green);  color: var(--badge-green-text); }
+  .when-box.blue   { background: var(--badge-blue);   border-left: 4px solid var(--blue);   color: var(--badge-blue-text); }
+  .when-box.orange { background: var(--badge-orange); border-left: 4px solid var(--orange); color: var(--badge-orange-text); }
+  .when-box.purple { background: var(--badge-purple); border-left: 4px solid var(--purple); color: var(--badge-purple-text); }
+  .when-box.teal   { background: var(--badge-teal);   border-left: 4px solid var(--teal);   color: var(--badge-teal-text); }
+  .when-box strong { display: block; margin-bottom: 4px; }
+
+  /* ── Q&A ── */
+  .qa-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .qa-q {
+    background: var(--pink-light);
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--pink);
+    border-bottom: 1px solid var(--pink-mid);
+  }
+  .qa-a {
+    padding: 12px 18px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    background: var(--bg);
+  }
+
+  /* ── BADGE PILLS ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill {
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pill.pink   { background: var(--pink-light); color: var(--pink); border: 1px solid var(--pink-mid); }
+  .pill.green  { background: var(--badge-green);  color: var(--badge-green-text); }
+  .pill.blue   { background: var(--badge-blue);   color: var(--badge-blue-text); }
+  .pill.orange { background: var(--badge-orange); color: var(--badge-orange-text); }
+  .pill.purple { background: var(--badge-purple); color: var(--badge-purple-text); }
+  .pill.teal   { background: var(--badge-teal);   color: var(--badge-teal-text); }
+
+  /* ── PRO TIP ── */
+  .pro-tip {
+    background: #fffbf0;
+    border: 1px solid #ffe082;
+    border-left: 4px solid #f9a825;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    color: #7b5900;
+    margin: 14px 0;
+  }
+  .pro-tip strong { color: #f9a825; }
+
+  /* ── METHOD TABLE ── */
+  .method-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin: 12px 0 20px;
+  }
+  .method-table th {
+    background: var(--header-bg);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .method-table th:first-child { border-radius: 6px 0 0 0; }
+  .method-table th:last-child  { border-radius: 0 6px 0 0; }
+  .method-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .method-table tr:nth-child(even) td { background: var(--bg-alt); }
+  .method-table td:first-child { font-family: 'JetBrains Mono', monospace; color: var(--pink); font-weight: 600; font-size: 0.8rem; }
+  .method-table td:last-child  { color: var(--text-muted); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 6px 0 6px 26px;
+    position: relative;
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-weight: 700;
+  }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 28px;
+    right: 32px;
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(232,24,109,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: transform 0.2s;
+  }
+  .scroll-top:hover { transform: translateY(-3px); }
+
+  /* ── LEVEL BADGE ── */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 12px;
+  }
+  .level-bronze { background: #fff8e1; color: #f57f17; border: 1.5px solid #ffe082; }
+  .level-silver { background: #f5f5f5; color: #546e7a; border: 1.5px solid #cfd8dc; }
+  .level-gold   { background: #fffde7; color: #f9a825; border: 1.5px solid #fff176; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ HEADER -->
+<header class="site-header">
+  <div>
+    <h1>EDA <span>&</span> Data Preprocessing Cheat Sheet</h1>
+    <div class="nav-pills" style="margin-top:10px">
+      <a href="#step1">① Inspect</a>
+      <a href="#step2">② Clean</a>
+      <a href="#step3">③ Dtypes</a>
+      <a href="#step4">④ Outliers</a>
+      <a href="#step5">⑤ Strings</a>
+      <a href="#step6">⑥ Encode</a>
+      <a href="#step7">⑦ GroupBy</a>
+      <a href="#step8">⑧ Scale</a>
+      <a href="#step9">⑨ Visualize</a>
+      <a href="#qa">⑩ Q&amp;A</a>
+      <a href="#thinking">⑪ Thinking</a>
+    </div>
+  </div>
+  <span class="header-badge">Interview Ready</span>
+</header>
+
+<!-- ══════════════════════════════════════════════ PIPELINE -->
+<div class="pipeline">
+  <div class="pipe-step bronze">🥉 Raw Data</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step bronze">① Inspect &amp; Profile</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">② Handle Missing</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">③ Fix Types</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">④ Outliers</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">⑤ Strings</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">⑥ Encode + Bin</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step silver">⑦ GroupBy / Agg</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step gold">⑧ Scale / Normalize</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step gold">⑨ Visualize</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step gold">🥇 Gold Data</div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════ STEP 1 -->
+<div id="step1" class="section-title">
+  <span class="section-num">STEP 1</span> Inspect &amp; Profile Data
+  <span class="level-badge level-bronze">🥉 Bronze → Understand</span>
+</div>
+<div class="desc">Before touching data, you must <strong>understand it</strong>. These commands give you a complete picture of shape, types, nulls, cardinality, and distributions.</div>
+
+<div class="subsection-title">Shape &amp; Preview</div>
+<div class="code-block"><span class="cmt"># ── Shape & Preview ──────────────────────────────────────────</span>
+df<span class="kw">.head(</span><span class="num">5</span><span class="kw">)</span>          <span class="cmt"># First 5 rows — first look at the data</span>
+df<span class="kw">.tail(</span><span class="num">5</span><span class="kw">)</span>          <span class="cmt"># Last 5 rows — check if data ends correctly</span>
+df<span class="kw">.shape</span>            <span class="cmt"># (rows, cols) — size of the dataset</span>
+df<span class="kw">.columns</span><span class="kw">.tolist()</span> <span class="cmt"># List of all column names</span></div>
+
+<div class="subsection-title">Structure &amp; Types</div>
+<div class="code-block"><span class="cmt"># ── Structure & Data Types ───────────────────────────────────</span>
+df<span class="kw">.info()</span>           <span class="cmt"># Column names, non-null counts, dtypes, memory usage</span>
+df<span class="kw">.dtypes</span>           <span class="cmt"># dtype of every column (int64, float64, object, bool…)</span>
+df<span class="kw">.describe()</span>       <span class="cmt"># Stats for numeric cols: count, mean, std, min, 25%, 50%, 75%, max</span>
+df<span class="kw">.describe(</span><span class="prm">include</span>=<span class="str">'object'</span><span class="kw">)</span>  <span class="cmt"># Stats for string/categorical cols: count, unique, top, freq</span>
+df<span class="kw">.describe(</span><span class="prm">include</span>=<span class="str">'all'</span><span class="kw">)</span>     <span class="cmt"># Combined stats for all columns</span></div>
+
+<div class="subsection-title">Missing Values</div>
+<div class="code-block"><span class="cmt"># ── Missing Values ───────────────────────────────────────────</span>
+df<span class="kw">.isnull()</span><span class="kw">.sum()</span>   <span class="cmt"># Count of NaN/None per column</span>
+df<span class="kw">.isna()</span><span class="kw">.sum()</span>    <span class="cmt"># Same as isnull — isna is an alias</span>
+df<span class="kw">.isnull()</span><span class="kw">.sum()</span> / <span class="fn">len</span>(df) * <span class="num">100</span>  <span class="cmt"># % missing per column</span>
+df<span class="kw">.isnull()</span><span class="kw">.any()</span>  <span class="cmt"># True/False per column — does it have any nulls?</span>
+df<span class="kw">.isnull()</span><span class="kw">.sum()</span><span class="kw">.sort_values(</span><span class="prm">ascending</span>=<span class="str">False</span><span class="kw">)</span>  <span class="cmt"># Sorted — worst columns first</span></div>
+
+<div class="subsection-title">Uniqueness &amp; Cardinality</div>
+<div class="code-block"><span class="cmt"># ── Uniqueness ───────────────────────────────────────────────</span>
+df<span class="kw">.nunique()</span>        <span class="cmt"># Number of unique values per column (cardinality)</span>
+df[<span class="str">'col'</span>]<span class="kw">.unique()</span>  <span class="cmt"># Array of unique values in a column</span>
+df[<span class="str">'col'</span>]<span class="kw">.value_counts()</span>           <span class="cmt"># Frequency of each unique value (sorted desc)</span>
+df[<span class="str">'col'</span>]<span class="kw">.value_counts(</span><span class="prm">normalize</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Same but as proportions (0–1)</span>
+df[<span class="str">'col'</span>]<span class="kw">.value_counts(</span><span class="prm">dropna</span>=<span class="str">False</span><span class="kw">)</span>  <span class="cmt"># Include NaN in the count</span></div>
+
+<div class="subsection-title">Duplicates</div>
+<div class="code-block"><span class="cmt"># ── Duplicates ───────────────────────────────────────────────</span>
+df<span class="kw">.duplicated()</span><span class="kw">.sum()</span>              <span class="cmt"># Total number of duplicate rows</span>
+df<span class="kw">.duplicated(</span><span class="prm">subset</span>=[<span class="str">'col1'</span>,<span class="str">'col2'</span>]<span class="kw">)</span><span class="kw">.sum()</span>  <span class="cmt"># Duplicates based on specific columns</span>
+df[df<span class="kw">.duplicated()</span>]               <span class="cmt"># View the actual duplicate rows</span></div>
+
+<div class="pro-tip"><strong>💡 Pro Tip:</strong> Always run <code>df.info()</code> first — it shows dtypes, null counts, and memory in one shot. If a numeric column shows <code>object</code> dtype, that's your first red flag (mixed types or hidden characters).</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 2 -->
+<div id="step2" class="section-title">
+  <span class="section-num">STEP 2</span> Handle Missing Values
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+<div class="desc">Choose your fill strategy based on <strong>column type</strong>, <strong>% missing</strong>, and <strong>data nature</strong> (time series, categorical, etc.)</div>
+
+<div class="subsection-title">Drop vs Fill — Decision Guide</div>
+
+<table class="method-table">
+  <thead><tr><th>Method</th><th>Use When</th><th>Risk</th></tr></thead>
+  <tbody>
+    <tr><td>df.dropna()</td><td>Very few rows missing (&lt;1–2%), random missingness (MCAR)</td><td>Loses data</td></tr>
+    <tr><td>fillna(mean())</td><td>Numeric column, roughly normal distribution, no heavy outliers</td><td>Shrinks variance</td></tr>
+    <tr><td>fillna(median())</td><td>Numeric column with outliers / skewed distribution</td><td>Safe choice</td></tr>
+    <tr><td>fillna(mode())</td><td>Categorical or discrete columns</td><td>May over-represent one class</td></tr>
+    <tr><td>ffill</td><td>Time-series / sequential data — carry last known value forward</td><td>Assumes no change</td></tr>
+    <tr><td>bfill</td><td>Time-series — fill using next known value backward</td><td>Assumes no change</td></tr>
+    <tr><td>fillna(constant)</td><td>Filling with 0, 'Unknown', 'N/A' when absence is meaningful</td><td>Can mislead model</td></tr>
+    <tr><td>KNN / Model-based</td><td>High % missing, data is MAR (missing at random), rich features</td><td>Computationally heavy</td></tr>
+  </tbody>
+</table>
+
+<div class="code-block"><span class="cmt"># ── Drop rows/columns with nulls ─────────────────────────────</span>
+df<span class="kw">.dropna()</span>                          <span class="cmt"># Drop any row that has at least one NaN</span>
+df<span class="kw">.dropna(</span><span class="prm">axis</span>=<span class="num">1</span><span class="kw">)</span>                   <span class="cmt"># Drop any column with at least one NaN</span>
+df<span class="kw">.dropna(</span><span class="prm">subset</span>=[<span class="str">'col1'</span>,<span class="str">'col2'</span>]<span class="kw">)</span>   <span class="cmt"># Drop rows only if NaN in these specific columns</span>
+df<span class="kw">.dropna(</span><span class="prm">thresh</span>=<span class="num">3</span><span class="kw">)</span>                 <span class="cmt"># Keep rows with at least 3 non-NaN values</span>
+
+<span class="cmt"># ── Fill with statistical values ─────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span>df[<span class="str">'col'</span>]<span class="kw">.mean(),   </span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>    <span class="cmt"># Fill NaN with mean (normal data)</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span>df[<span class="str">'col'</span>]<span class="kw">.median(), </span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Fill NaN with median (skewed/outliers)</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span>df[<span class="str">'col'</span>]<span class="kw">.mode()[</span><span class="num">0</span><span class="kw">], </span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span> <span class="cmt"># Fill with mode (categorical)</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span><span class="num">0</span><span class="kw">,                 </span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>    <span class="cmt"># Fill with constant 0</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span><span class="str">'Unknown'</span><span class="kw">,         </span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>    <span class="cmt"># Fill with placeholder string</span>
+
+<span class="cmt"># ── Time-Series Fill ─────────────────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span><span class="prm">method</span>=<span class="str">'ffill'</span><span class="kw">)</span>   <span class="cmt"># Forward fill — propagate last valid value forward</span>
+df[<span class="str">'col'</span>]<span class="kw">.fillna(</span><span class="prm">method</span>=<span class="str">'bfill'</span><span class="kw">)</span>   <span class="cmt"># Backward fill — use next valid value going back</span>
+df[<span class="str">'col'</span>]<span class="kw">.interpolate(</span><span class="prm">method</span>=<span class="str">'linear'</span><span class="kw">)</span>  <span class="cmt"># Linear interpolation between known values</span>
+
+<span class="cmt"># ── Fill multiple columns at once ────────────────────────────</span>
+df<span class="kw">.fillna({</span><span class="str">'age'</span>: df[<span class="str">'age'</span>]<span class="kw">.median(), </span><span class="str">'city'</span>: <span class="str">'Unknown'</span><span class="kw">})</span>  <span class="cmt"># Dict per column</span>
+
+<span class="cmt"># ── Replace specific values ──────────────────────────────────</span>
+df<span class="kw">.replace(</span><span class="str">'?'</span>, <span class="fn">float</span>(<span class="str">'nan'</span>)<span class="kw">)</span>     <span class="cmt"># Replace '?' placeholder with actual NaN</span>
+df<span class="kw">.replace({</span><span class="str">'col'</span>: {<span class="str">'yes'</span>: <span class="num">1</span>, <span class="str">'no'</span>: <span class="num">0</span>}<span class="kw">})</span>  <span class="cmt"># Replace values in a column using a dict</span>
+df[<span class="str">'col'</span>]<span class="kw">.replace(</span>[<span class="str">'N/A'</span>,<span class="str">'none'</span>,<span class="str">''</span>], <span class="fn">float</span>(<span class="str">'nan'</span>)<span class="kw">)</span>  <span class="cmt"># Multiple values → NaN</span>
+
+<span class="cmt"># ── Drop duplicate rows ──────────────────────────────────────</span>
+df<span class="kw">.drop_duplicates(</span><span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>               <span class="cmt"># Drop exact duplicate rows</span>
+df<span class="kw">.drop_duplicates(</span><span class="prm">subset</span>=[<span class="str">'id'</span>], <span class="prm">keep</span>=<span class="str">'first'</span><span class="kw">)</span>  <span class="cmt"># Keep first occurrence per 'id'</span>
+df<span class="kw">.drop_duplicates(</span><span class="prm">subset</span>=[<span class="str">'id'</span>], <span class="prm">keep</span>=<span class="str">'last'</span><span class="kw">)</span>   <span class="cmt"># Keep last occurrence per 'id'</span>
+
+<span class="cmt"># ── Drop columns ─────────────────────────────────────────────</span>
+df<span class="kw">.drop(</span><span class="str">'col_name'</span>, <span class="prm">axis</span>=<span class="num">1</span>, <span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>         <span class="cmt"># Drop a single column (axis=1 = column)</span>
+df<span class="kw">.drop([</span><span class="str">'col1'</span>, <span class="str">'col2'</span>], <span class="prm">axis</span>=<span class="num">1</span>, <span class="prm">inplace</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Drop multiple columns</span>
+df<span class="kw">.drop(</span><span class="prm">index</span>=<span class="num">0</span>, <span class="prm">axis</span>=<span class="num">0</span><span class="kw">)</span>                         <span class="cmt"># Drop a row by index label (axis=0 = row)</span></div>
+
+<div class="two-col">
+  <div class="when-box green"><strong>✅ Use mean() when:</strong>Data is numeric, roughly normally distributed, no significant outliers. e.g., height, temperature, exam scores.</div>
+  <div class="when-box orange"><strong>⚠️ Use median() when:</strong>Data is skewed or has outliers. e.g., salary, house prices, age. Median is robust to extremes.</div>
+  <div class="when-box blue"><strong>🔵 Use mode() when:</strong>Column is categorical or discrete. e.g., gender, city, product category. Take <code>[0]</code> since mode() returns a Series.</div>
+  <div class="when-box teal"><strong>🔄 Use ffill/bfill when:</strong>Data is time-ordered (stock prices, sensor readings, logs). The previous or next value is a reasonable estimate.</div>
+</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 3 -->
+<div id="step3" class="section-title">
+  <span class="section-num">STEP 3</span> Fix Data Types
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+<div class="desc">Wrong dtypes cause silent bugs. A column showing <code>object</code> that should be <code>int</code> will break all math. Fix types early.</div>
+
+<div class="code-block"><span class="cmt"># ── Type casting with astype() ───────────────────────────────</span>
+df[<span class="str">'age'</span>]<span class="kw">.astype(</span><span class="str">'int'</span><span class="kw">)</span>           <span class="cmt"># Convert to integer (fails if NaN present — fix nulls first)</span>
+df[<span class="str">'price'</span>]<span class="kw">.astype(</span><span class="str">'float'</span><span class="kw">)</span>       <span class="cmt"># Convert to float</span>
+df[<span class="str">'name'</span>]<span class="kw">.astype(</span><span class="str">'str'</span><span class="kw">)</span>          <span class="cmt"># Convert to string</span>
+df[<span class="str">'status'</span>]<span class="kw">.astype(</span><span class="str">'bool'</span><span class="kw">)</span>       <span class="cmt"># Convert to boolean (0/1 → False/True)</span>
+df[<span class="str">'category'</span>]<span class="kw">.astype(</span><span class="str">'category'</span><span class="kw">)</span> <span class="cmt"># Convert to pandas Categorical — saves memory</span>
+
+<span class="cmt"># ── Safe numeric conversion ──────────────────────────────────</span>
+<span class="fn">pd</span><span class="kw">.to_numeric(</span>df[<span class="str">'col'</span>], <span class="prm">errors</span>=<span class="str">'coerce'</span><span class="kw">)</span>   <span class="cmt"># Non-numeric strings → NaN (safe, won't crash)</span>
+<span class="fn">pd</span><span class="kw">.to_numeric(</span>df[<span class="str">'col'</span>], <span class="prm">errors</span>=<span class="str">'ignore'</span><span class="kw">)</span>   <span class="cmt"># Leave as-is if conversion fails</span>
+<span class="fn">pd</span><span class="kw">.to_numeric(</span>df[<span class="str">'col'</span>], <span class="prm">downcast</span>=<span class="str">'integer'</span><span class="kw">)</span>  <span class="cmt"># Downcast to smallest int type (saves memory)</span>
+
+<span class="cmt"># ── DateTime conversion ──────────────────────────────────────</span>
+<span class="fn">pd</span><span class="kw">.to_datetime(</span>df[<span class="str">'date_col'</span>]<span class="kw">)</span>               <span class="cmt"># Auto-detect date format and convert</span>
+<span class="fn">pd</span><span class="kw">.to_datetime(</span>df[<span class="str">'date_col'</span>], <span class="prm">format</span>=<span class="str">'%d-%m-%Y'</span><span class="kw">)</span>  <span class="cmt"># Explicit format for speed & accuracy</span>
+<span class="fn">pd</span><span class="kw">.to_datetime(</span>df[<span class="str">'date_col'</span>], <span class="prm">errors</span>=<span class="str">'coerce'</span><span class="kw">)</span>   <span class="cmt"># Bad dates → NaT (not a time)</span>
+<span class="fn">pd</span><span class="kw">.to_datetime(</span>df[<span class="str">'date_col'</span>], <span class="prm">dayfirst</span>=<span class="str">True</span><span class="kw">)</span>     <span class="cmt"># For DD/MM/YYYY formats</span>
+
+<span class="cmt"># ── Extract datetime components ──────────────────────────────</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.year</span>          <span class="cmt"># Extract year</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.month</span>         <span class="cmt"># Extract month (1–12)</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.day</span>           <span class="cmt"># Extract day of month</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.dayofweek</span>    <span class="cmt"># Mon=0, Sun=6</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.hour</span>          <span class="cmt"># Hour (if datetime)</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.quarter</span>       <span class="cmt"># Quarter (1–4)</span>
+df[<span class="str">'date'</span>]<span class="kw">.dt.is_month_end</span>  <span class="cmt"># Boolean — is this the last day of the month?</span>
+(df[<span class="str">'end'</span>] - df[<span class="str">'start'</span>])<span class="kw">.dt.days</span>  <span class="cmt"># Difference between two datetime cols in days</span></div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 4 -->
+<div id="step4" class="section-title">
+  <span class="section-num">STEP 4</span> Handle Outliers
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+<div class="desc">Outliers can be genuine extremes (keep them) or data errors (fix them). Always investigate before removing.</div>
+
+<div class="subsection-title">Method 1 — IQR (Interquartile Range)</div>
+<div class="when-box green"><strong>✅ Use IQR when:</strong> Distribution is non-normal / skewed. Works well for most real-world datasets. Robust to extreme outliers.</div>
+<div class="code-block"><span class="cmt"># ── IQR Method ───────────────────────────────────────────────</span>
+Q1 = df[<span class="str">'col'</span>]<span class="kw">.quantile(</span><span class="num">0.25</span><span class="kw">)</span>    <span class="cmt"># 25th percentile</span>
+Q3 = df[<span class="str">'col'</span>]<span class="kw">.quantile(</span><span class="num">0.75</span><span class="kw">)</span>    <span class="cmt"># 75th percentile</span>
+IQR = Q3 - Q1                   <span class="cmt"># Interquartile range</span>
+
+lower = Q1 - <span class="num">1.5</span> * IQR          <span class="cmt"># Lower fence</span>
+upper = Q3 + <span class="num">1.5</span> * IQR          <span class="cmt"># Upper fence</span>
+
+<span class="cmt"># Option 1: Remove outlier rows</span>
+df_clean = df[(df[<span class="str">'col'</span>] >= lower) & (df[<span class="str">'col'</span>] <= upper)]
+
+<span class="cmt"># Option 2: Cap (Winsorize) — clip to fence values</span>
+df[<span class="str">'col'</span>] = df[<span class="str">'col'</span>]<span class="kw">.clip(</span><span class="prm">lower</span>=lower, <span class="prm">upper</span>=upper<span class="kw">)</span>  <span class="cmt"># Values beyond fence → set to fence value</span></div>
+
+<div class="subsection-title">Method 2 — Z-Score</div>
+<div class="when-box blue"><strong>🔵 Use Z-Score when:</strong> Data is normally distributed. Assumes mean and std are meaningful. Threshold: |z| &gt; 3 = outlier.</div>
+<div class="code-block"><span class="cmt"># ── Z-Score Method ───────────────────────────────────────────</span>
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
+
+z_scores = <span class="fn">stats</span><span class="kw">.zscore(</span>df[<span class="str">'col'</span>]<span class="kw">)</span>          <span class="cmt"># Calculate z-score for each value</span>
+df_clean  = df[(<span class="fn">abs</span>(z_scores) &lt; <span class="num">3</span>)]          <span class="cmt"># Keep only rows where |z| < 3</span>
+
+<span class="cmt"># NumPy version (without scipy)</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+z = (df[<span class="str">'col'</span>] - df[<span class="str">'col'</span>]<span class="kw">.mean()</span>) / df[<span class="str">'col'</span>]<span class="kw">.std()</span>
+df_clean = df[<span class="fn">abs</span>(z) &lt; <span class="num">3</span>]</div>
+
+<div class="subsection-title">Method 3 — Winsorization (Cap at Percentile)</div>
+<div class="when-box purple"><strong>🟣 Use Winsorize when:</strong> You want to keep all rows but reduce influence of extremes. Common in finance and surveys.</div>
+<div class="code-block"><span class="cmt"># ── Winsorize — Cap at percentile limits ─────────────────────</span>
+<span class="kw">from</span> scipy.stats.mstats <span class="kw">import</span> winsorize
+
+df[<span class="str">'col'</span>] = <span class="fn">winsorize</span>(df[<span class="str">'col'</span>], <span class="prm">limits</span>=[<span class="num">0.05</span>, <span class="num">0.05</span>])  <span class="cmt"># Cap bottom & top 5%</span>
+
+<span class="cmt"># Pandas clip equivalent</span>
+p05 = df[<span class="str">'col'</span>]<span class="kw">.quantile(</span><span class="num">0.05</span><span class="kw">)</span>
+p95 = df[<span class="str">'col'</span>]<span class="kw">.quantile(</span><span class="num">0.95</span><span class="kw">)</span>
+df[<span class="str">'col'</span>] = df[<span class="str">'col'</span>]<span class="kw">.clip(</span>p05, p95<span class="kw">)</span>              <span class="cmt"># Equivalent — clip to 5th–95th percentile</span></div>
+
+<table class="method-table" style="margin-top:16px">
+  <thead><tr><th>Method</th><th>Best For</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>IQR (1.5×)</td><td>Non-normal, general purpose</td><td>Remove or cap rows outside fence</td></tr>
+    <tr><td>Z-Score (&gt;3)</td><td>Normal distributions</td><td>Remove rows with |z| &gt; 3</td></tr>
+    <tr><td>Winsorize</td><td>Finance, keep row count same</td><td>Cap extreme values at percentile</td></tr>
+    <tr><td>Log Transform</td><td>Right-skewed (salary, population)</td><td>np.log1p(df['col']) — reduces range</td></tr>
+    <tr><td>Domain Rule</td><td>Age &lt; 0, price &lt; 0, etc.</td><td>Business-rule based filter</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 5 -->
+<div id="step5" class="section-title">
+  <span class="section-num">STEP 5</span> Standardize Strings &amp; Text
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+<div class="desc">Inconsistent strings (" New York", "new york", "NEW YORK") are the same city but will be treated as 3 different values. Clean them.</div>
+
+<div class="code-block"><span class="cmt"># ── Basic String Cleaning ────────────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.strip()</span>             <span class="cmt"># Remove leading & trailing whitespace</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.lstrip()</span>            <span class="cmt"># Remove leading whitespace only</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.rstrip()</span>            <span class="cmt"># Remove trailing whitespace only</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.lower()</span>             <span class="cmt"># Convert to lowercase ('NYC' → 'nyc')</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.upper()</span>             <span class="cmt"># Convert to uppercase</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.title()</span>             <span class="cmt"># Title Case ('new york' → 'New York')</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.capitalize()</span>        <span class="cmt"># Capitalize first letter only</span>
+
+<span class="cmt"># ── Find & Replace ───────────────────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">'$'</span>, <span class="str">''</span><span class="kw">)</span>     <span class="cmt"># Remove dollar signs from strings</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">','</span>, <span class="str">''</span><span class="kw">)</span>     <span class="cmt"># Remove commas (e.g., '1,000' → '1000')</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">' '</span>, <span class="str">'_'</span><span class="kw">)</span>   <span class="cmt"># Replace spaces with underscores</span>
+
+<span class="cmt"># ── Regex Patterns ───────────────────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">r'\d+'</span>,   <span class="str">''</span>, <span class="prm">regex</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># \d+ → remove all digits</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">r'[^a-zA-Z0-9\s]'</span>, <span class="str">''</span>, <span class="prm">regex</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Remove special characters</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">r'\s+'</span>,   <span class="str">' '</span>, <span class="prm">regex</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># \s+ → collapse multiple spaces into one</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">r'[^\w\s]'</span>, <span class="str">''</span>, <span class="prm">regex</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Remove punctuation (\w = word chars)</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.replace(</span><span class="str">r'^0+'</span>,  <span class="str">''</span>, <span class="prm">regex</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># ^ → remove leading zeros</span>
+
+<span class="cmt"># ── Pattern Matching & Extraction ────────────────────────────</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.contains(</span><span class="str">'Ltd'</span><span class="kw">)</span>    <span class="cmt"># Boolean mask — does the string contain 'Ltd'?</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.startswith(</span><span class="str">'A'</span><span class="kw">)</span>   <span class="cmt"># Boolean — starts with 'A'?</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.endswith(</span><span class="str">'.com'</span><span class="kw">)</span>  <span class="cmt"># Boolean — ends with '.com'?</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.extract(</span><span class="str">r'(\d+)'</span><span class="kw">)</span>  <span class="cmt"># Extract first group of digits into new column</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.len()</span>              <span class="cmt"># Length of each string</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.split(</span><span class="str">','</span><span class="kw">)</span>         <span class="cmt"># Split on comma → list</span>
+df[<span class="str">'col'</span>]<span class="kw">.str.split(</span><span class="str">','</span>, <span class="prm">expand</span>=<span class="str">True</span><span class="kw">)</span>  <span class="cmt"># Split → separate columns</span></div>
+
+<div class="subsection-title">Common Regex Cheatsheet</div>
+<table class="method-table">
+  <thead><tr><th>Pattern</th><th>Meaning</th><th>Example Match</th></tr></thead>
+  <tbody>
+    <tr><td>\d</td><td>Any single digit (0–9)</td><td>"abc<strong>3</strong>def"</td></tr>
+    <tr><td>\d+</td><td>One or more digits</td><td>"price<strong>100</strong>"</td></tr>
+    <tr><td>\D</td><td>Any non-digit character</td><td>"<strong>a</strong>1<strong>b</strong>"</td></tr>
+    <tr><td>\w</td><td>Word character (a-z, A-Z, 0-9, _)</td><td>"<strong>hello_1</strong>"</td></tr>
+    <tr><td>\s</td><td>Whitespace (space, tab, newline)</td><td>"a<strong> </strong>b"</td></tr>
+    <tr><td>\s+</td><td>One or more whitespace chars</td><td>"a<strong>   </strong>b"</td></tr>
+    <tr><td>^</td><td>Start of string</td><td>"<strong>New</strong> York"</td></tr>
+    <tr><td>$</td><td>End of string</td><td>"hello<strong>!</strong>"</td></tr>
+    <tr><td>[^abc]</td><td>Not a, b, or c</td><td>Any other char</td></tr>
+    <tr><td>.</td><td>Any character except newline</td><td>"a<strong>?</strong>b"</td></tr>
+    <tr><td>(group)</td><td>Capture group for extract()</td><td>Extracted separately</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 6 -->
+<div id="step6" class="section-title">
+  <span class="section-num">STEP 6</span> Binning &amp; Encoding Categoricals
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+
+<div class="subsection-title">Binning — Discretize Continuous Values</div>
+<div class="desc">Convert a continuous numeric column into discrete buckets/categories. Useful for age groups, price tiers, risk bands.</div>
+<div class="code-block"><span class="cmt"># ── pd.cut() — Equal-Width Bins ──────────────────────────────</span>
+<span class="cmt"># Divides range into equal-width intervals regardless of data distribution</span>
+df[<span class="str">'age_group'</span>] = <span class="fn">pd</span><span class="kw">.cut(</span>
+    df[<span class="str">'age'</span>],
+    <span class="prm">bins</span>=<span class="num">4</span>,                           <span class="cmt"># Split into 4 equal-width buckets</span>
+    <span class="prm">labels</span>=[<span class="str">'Young'</span>,<span class="str">'Adult'</span>,<span class="str">'Middle'</span>,<span class="str">'Senior'</span>]
+<span class="kw">)</span>
+<span class="cmt"># Custom bin edges</span>
+df[<span class="str">'age_group'</span>] = <span class="fn">pd</span><span class="kw">.cut(</span>df[<span class="str">'age'</span>], <span class="prm">bins</span>=[<span class="num">0</span>,<span class="num">18</span>,<span class="num">35</span>,<span class="num">60</span>,<span class="num">100</span>], <span class="prm">labels</span>=[<span class="str">'Teen'</span>,<span class="str">'Young'</span>,<span class="str">'Mid'</span>,<span class="str">'Senior'</span>]<span class="kw">)</span>
+
+<span class="cmt"># ── pd.qcut() — Quantile-Based (Equal Frequency) Bins ────────</span>
+<span class="cmt"># Each bin has roughly the same number of data points</span>
+df[<span class="str">'income_tier'</span>] = <span class="fn">pd</span><span class="kw">.qcut(</span>
+    df[<span class="str">'income'</span>],
+    <span class="prm">q</span>=<span class="num">4</span>,                              <span class="cmt"># Split into 4 equal-frequency quartiles</span>
+    <span class="prm">labels</span>=[<span class="str">'Low'</span>,<span class="str">'Mid'</span>,<span class="str">'High'</span>,<span class="str">'Top'</span>]
+<span class="kw">)</span></div>
+
+<div class="two-col">
+  <div class="when-box green"><strong>✅ pd.cut() — Equal Width</strong>Use when bin ranges are meaningful. e.g., age 0–18 = minor, salary $0–$30k = low income. Bin edges are fixed, so some bins may have more data.</div>
+  <div class="when-box blue"><strong>🔵 pd.qcut() — Equal Frequency</strong>Use when you want balanced class sizes (useful before ML). e.g., top 25% earners. Each bin has ≈ same number of rows.</div>
+</div>
+
+<div class="subsection-title">Encoding — Categorical to Numerical</div>
+<div class="two-col">
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> One-Hot Encoding (OHE)</div>
+    <div class="code-block" style="margin:0"><span class="cmt"># Creates a new binary column per category</span>
+df = <span class="fn">pd</span><span class="kw">.get_dummies(</span>df, <span class="prm">columns</span>=[<span class="str">'city'</span>]<span class="kw">)</span>
+<span class="cmt"># Drop first to avoid multicollinearity</span>
+df = <span class="fn">pd</span><span class="kw">.get_dummies(</span>df, <span class="prm">columns</span>=[<span class="str">'city'</span>],
+                    <span class="prm">drop_first</span>=<span class="str">True</span><span class="kw">)</span>
+<span class="cmt"># Sklearn equivalent</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> OneHotEncoder
+<span class="fn">ohe</span> = <span class="cls">OneHotEncoder</span>(<span class="prm">sparse</span>=<span class="str">False</span>)
+<span class="fn">ohe</span><span class="kw">.fit_transform(</span>df[[<span class="str">'city'</span>]]<span class="kw">)</span></div>
+    <div class="when-box green" style="margin-top:10px"><strong>✅ Use OHE when:</strong>Column is nominal (no order). e.g., city, color, country. Low-to-medium cardinality (&lt;15 unique values). Tree models and linear models both need this.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Label Encoding</div>
+    <div class="code-block" style="margin:0"><span class="cmt"># Assigns integer to each category: 0, 1, 2…</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> LabelEncoder
+<span class="fn">le</span> = <span class="cls">LabelEncoder</span>()
+df[<span class="str">'city_enc'</span>] = <span class="fn">le</span><span class="kw">.fit_transform(</span>df[<span class="str">'city'</span>]<span class="kw">)</span>
+
+<span class="cmt"># Pandas map — manual label encoding</span>
+mapping = {<span class="str">'Low'</span>: <span class="num">0</span>, <span class="str">'Mid'</span>: <span class="num">1</span>, <span class="str">'High'</span>: <span class="num">2</span>}
+df[<span class="str">'col_enc'</span>] = df[<span class="str">'col'</span>]<span class="kw">.map(</span>mapping<span class="kw">)</span>
+
+<span class="cmt"># Ordinal encoding (preserves order)</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> OrdinalEncoder
+<span class="fn">oe</span> = <span class="cls">OrdinalEncoder</span>()
+<span class="fn">oe</span><span class="kw">.fit_transform(</span>df[[<span class="str">'size'</span>]]<span class="kw">)</span></div>
+    <div class="when-box orange" style="margin-top:10px"><strong>⚠️ Use LabelEncoder when:</strong>Column is ordinal (has natural order). e.g., Low &lt; Mid &lt; High, Small &lt; Medium &lt; Large. ⚠️ Don't use for nominal data — the model will infer a false numeric relationship.</div>
+  </div>
+</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 7 -->
+<div id="step7" class="section-title">
+  <span class="section-num">STEP 7</span> GroupBy &amp; Aggregation
+  <span class="level-badge level-silver">🥈 Silver Level</span>
+</div>
+
+<div class="code-block"><span class="cmt"># ── Basic GroupBy ────────────────────────────────────────────</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].sum()</span>      <span class="cmt"># Total sales per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].mean()</span>     <span class="cmt"># Mean sales per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].count()</span>    <span class="cmt"># Count of rows per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].max()</span>      <span class="cmt"># Max sales per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].min()</span>      <span class="cmt"># Min sales per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].std()</span>      <span class="cmt"># Std deviation per city</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].nunique()</span>  <span class="cmt"># Unique customer count per city</span>
+
+<span class="cmt"># ── Multi-column GroupBy ─────────────────────────────────────</span>
+df<span class="kw">.groupby([</span><span class="str">'city'</span>, <span class="str">'category'</span>]<span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].sum()</span>  <span class="cmt"># Sales by city AND category combined</span>
+
+<span class="cmt"># ── .agg() — Multiple Aggregations at Once ───────────────────</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].agg([</span><span class="str">'sum'</span>, <span class="str">'mean'</span>, <span class="str">'max'</span>, <span class="str">'count'</span><span class="kw">])</span>
+
+<span class="cmt"># Named aggregations (cleaner column names in result)</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">).agg(</span>
+    total_sales   = (<span class="str">'sales'</span>,    <span class="str">'sum'</span>),
+    avg_sales     = (<span class="str">'sales'</span>,    <span class="str">'mean'</span>),
+    order_count   = (<span class="str">'order_id'</span>, <span class="str">'count'</span>),
+    max_discount  = (<span class="str">'discount'</span>, <span class="str">'max'</span>),
+    unique_prods  = (<span class="str">'product'</span>,  <span class="str">'nunique'</span>)
+<span class="kw">)</span>
+
+<span class="cmt"># Different aggs per column</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">).agg({</span><span class="str">'sales'</span>: <span class="str">'sum'</span>, <span class="str">'age'</span>: <span class="str">'mean'</span>, <span class="str">'id'</span>: <span class="str">'count'</span><span class="kw">})</span>
+
+<span class="cmt"># ── transform() — Add group result back to original df ───────</span>
+<span class="cmt"># Keeps original row count (unlike groupby which collapses)</span>
+df[<span class="str">'city_avg_sales'</span>] = df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].transform(</span><span class="str">'mean'</span><span class="kw">)</span>
+df[<span class="str">'pct_of_city'</span>]    = df[<span class="str">'sales'</span>] / df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">)[</span><span class="str">'sales'</span><span class="kw">].transform(</span><span class="str">'sum'</span><span class="kw">)</span>
+
+<span class="cmt"># ── filter() — Keep groups that meet a condition ─────────────</span>
+df<span class="kw">.groupby(</span><span class="str">'city'</span><span class="kw">).filter(</span><span class="kw">lambda</span> x: x[<span class="str">'sales'</span>]<span class="kw">.sum()</span> > <span class="num">10000</span><span class="kw">)</span>  <span class="cmt"># Keep only high-revenue cities</span>
+
+<span class="cmt"># ── Pivot Table (GroupBy on steroids) ────────────────────────</span>
+<span class="fn">pd</span><span class="kw">.pivot_table(</span>df, <span class="prm">values</span>=<span class="str">'sales'</span>, <span class="prm">index</span>=<span class="str">'city'</span>, <span class="prm">columns</span>=<span class="str">'category'</span>, <span class="prm">aggfunc</span>=<span class="str">'sum'</span><span class="kw">)</span></div>
+
+<div class="pills">
+  <span class="pill pink">.sum()</span>
+  <span class="pill pink">.mean()</span>
+  <span class="pill pink">.median()</span>
+  <span class="pill pink">.count()</span>
+  <span class="pill pink">.nunique()</span>
+  <span class="pill pink">.std()</span>
+  <span class="pill pink">.var()</span>
+  <span class="pill pink">.min()</span>
+  <span class="pill pink">.max()</span>
+  <span class="pill pink">.first()</span>
+  <span class="pill pink">.last()</span>
+  <span class="pill blue">.agg()</span>
+  <span class="pill blue">.transform()</span>
+  <span class="pill blue">.filter()</span>
+  <span class="pill blue">.apply()</span>
+  <span class="pill green">.cumsum()</span>
+  <span class="pill green">.cummax()</span>
+  <span class="pill green">.rank()</span>
+</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 8 -->
+<div id="step8" class="section-title">
+  <span class="section-num">STEP 8</span> Normalize &amp; Standardize
+  <span class="level-badge level-gold">🥇 Gold Level</span>
+</div>
+<div class="desc">Scaling ensures no feature dominates because of its unit (e.g., salary in thousands vs. age in tens). Essential before distance-based or gradient-based ML algorithms.</div>
+
+<div class="three-col">
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Min-Max Normalization</div>
+    <div class="code-block" style="margin:0; font-size:0.78rem"><span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> MinMaxScaler
+<span class="fn">scaler</span> = <span class="cls">MinMaxScaler</span>()
+df[<span class="str">'col_scaled'</span>] = <span class="fn">scaler</span><span class="kw">.fit_transform(</span>
+                   df[[<span class="str">'col'</span>]]<span class="kw">)</span>
+
+<span class="cmt"># Manual formula</span>
+df[<span class="str">'col_n'</span>] = (df[<span class="str">'col'</span>] - df[<span class="str">'col'</span>]<span class="kw">.min()</span>) \
+            / (df[<span class="str">'col'</span>]<span class="kw">.max()</span> - df[<span class="str">'col'</span>]<span class="kw">.min()</span>)</div>
+    <div class="when-box blue" style="margin-top:10px"><strong>🔵 Use when:</strong>Need values in [0, 1]. Neural networks, image pixels, KNN. ⚠️ Sensitive to outliers — Winsorize first.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Z-Score Standardization</div>
+    <div class="code-block" style="margin:0; font-size:0.78rem"><span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="fn">scaler</span> = <span class="cls">StandardScaler</span>()
+df[<span class="str">'col_std'</span>] = <span class="fn">scaler</span><span class="kw">.fit_transform(</span>
+                  df[[<span class="str">'col'</span>]]<span class="kw">)</span>
+
+<span class="cmt"># Manual formula</span>
+df[<span class="str">'col_s'</span>] = (df[<span class="str">'col'</span>] - df[<span class="str">'col'</span>]<span class="kw">.mean()</span>)\
+            /  df[<span class="str">'col'</span>]<span class="kw">.std()</span></div>
+    <div class="when-box green" style="margin-top:10px"><strong>✅ Use when:</strong>Data is roughly normal. Linear/logistic regression, SVM, PCA, gradient descent. Most common choice for ML pipelines.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Robust Scaler</div>
+    <div class="code-block" style="margin:0; font-size:0.78rem"><span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> RobustScaler
+<span class="fn">scaler</span> = <span class="cls">RobustScaler</span>()
+df[<span class="str">'col_r'</span>] = <span class="fn">scaler</span><span class="kw">.fit_transform(</span>
+                df[[<span class="str">'col'</span>]]<span class="kw">)</span>
+
+<span class="cmt"># Uses median & IQR instead of mean & std</span>
+<span class="cmt"># Less affected by extreme outliers</span></div>
+    <div class="when-box purple" style="margin-top:10px"><strong>🟣 Use when:</strong>Significant outliers present and you can't remove them. Salary, house prices. Based on median + IQR — outlier-robust.</div>
+  </div>
+</div>
+
+<table class="method-table" style="margin-top:24px">
+  <thead><tr><th>Scaler</th><th>Output Range</th><th>Sensitive to Outliers</th><th>Best Algorithm</th></tr></thead>
+  <tbody>
+    <tr><td>MinMaxScaler</td><td>[0, 1]</td><td>Yes — high</td><td>Neural Networks, KNN, Image data</td></tr>
+    <tr><td>StandardScaler</td><td>mean=0, std=1</td><td>Moderate</td><td>Linear/Logistic Reg, SVM, PCA, LDA</td></tr>
+    <tr><td>RobustScaler</td><td>Centered at median</td><td>No — robust</td><td>When outliers present and unavoidable</td></tr>
+    <tr><td>MaxAbsScaler</td><td>[-1, 1]</td><td>Yes</td><td>Sparse data, already centered at 0</td></tr>
+    <tr><td>Log Transform</td><td>Compressed range</td><td>Handles it</td><td>Right-skewed (salary, revenue, population)</td></tr>
+  </tbody>
+</table>
+
+<div class="code-block"><span class="cmt"># ── Log Transform (reduce skew) ──────────────────────────────</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+df[<span class="str">'log_price'</span>]   = np<span class="kw">.log(</span>df[<span class="str">'price'</span>]<span class="kw">)</span>        <span class="cmt"># Natural log — fails if col has 0</span>
+df[<span class="str">'log1p_price'</span>] = np<span class="kw">.log1p(</span>df[<span class="str">'price'</span>]<span class="kw">)</span>       <span class="cmt"># log(1+x) — safe for zeros</span>
+df[<span class="str">'sqrt_price'</span>]  = np<span class="kw">.sqrt(</span>df[<span class="str">'price'</span>]<span class="kw">)</span>        <span class="cmt"># Square root — milder compression</span>
+
+<span class="cmt"># ── Pipeline — chain scaler with model (best practice) ───────</span>
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="fn">pipe</span> = <span class="cls">Pipeline</span>([
+    (<span class="str">'scaler'</span>, <span class="cls">StandardScaler</span>()),
+    (<span class="str">'model'</span>,  <span class="cls">LogisticRegression</span>())
+])
+<span class="fn">pipe</span><span class="kw">.fit(</span>X_train, y_train<span class="kw">)</span>   <span class="cmt"># Scaler fits ONLY on train, transforms both — prevents data leakage</span></div>
+
+<div class="pro-tip"><strong>💡 Pro Tip — Data Leakage:</strong> Always <code>fit()</code> scalers on training data only, then <code>transform()</code> both train and test. If you fit on the entire dataset, test data information leaks into your model — inflating performance metrics.</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ Q&A -->
+<div id="qa" class="section-title">
+  <span class="section-num">Q&amp;A</span> Common EDA Interview Questions
+</div>
+
+<div class="two-col">
+
+<div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between df.isnull() and df.isna()?</div>
+  <div class="qa-a">They are identical — <code>isna()</code> is an alias for <code>isnull()</code>. Both return a boolean DataFrame where True means the value is NaN or None. Use whichever is clearer in context.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When would you use mean vs median to fill missing values?</div>
+  <div class="qa-a">Use <strong>mean</strong> when the data is normally distributed (symmetric, no heavy outliers). Use <strong>median</strong> when the data is skewed or has outliers — the median is robust and won't be pulled by extremes. For categorical columns, always use <strong>mode</strong>.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between dropna(axis=0) and dropna(axis=1)?</div>
+  <div class="qa-a"><code>axis=0</code> drops rows (default). <code>axis=1</code> drops columns. Think of it this way: axis=0 goes down (rows), axis=1 goes across (columns).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When should you use One-Hot Encoding vs Label Encoding?</div>
+  <div class="qa-a">Use <strong>One-Hot Encoding</strong> for nominal categories (no natural order: city, color, gender) — it avoids imposing a false numeric relationship. Use <strong>Label Encoding</strong> for ordinal categories (Low &lt; Mid &lt; High) — the integer order is meaningful. Never label-encode nominal data for linear models.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the IQR method for outlier detection?</div>
+  <div class="qa-a">IQR = Q3 − Q1. Values below Q1 − 1.5×IQR or above Q3 + 1.5×IQR are flagged as outliers. This method is robust and works well on non-normal distributions. It's the first-choice method in most EDA scenarios.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What's the difference between pd.cut() and pd.qcut()?</div>
+  <div class="qa-a"><code>pd.cut()</code> creates equal-width bins (fixed ranges). <code>pd.qcut()</code> creates equal-frequency bins (each bin has ≈ same number of rows). Use <code>pd.cut()</code> when bin ranges are domain-meaningful (age brackets), and <code>pd.qcut()</code> when you want balanced class distribution.</div>
+</div>
+</div>
+
+<div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is data leakage and how do you prevent it during scaling?</div>
+  <div class="qa-a">Data leakage occurs when information from test data influences your model during training. To prevent it, always <code>fit()</code> your scaler only on training data, then use <code>transform()</code> on both train and test. Use <code>sklearn.pipeline.Pipeline</code> to enforce this automatically.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When would you use RobustScaler over StandardScaler?</div>
+  <div class="qa-a">Use <strong>RobustScaler</strong> when your data has significant outliers that you cannot remove. It scales using median and IQR instead of mean and std, making it resistant to extreme values. Use <strong>StandardScaler</strong> when the data is roughly normal with no extreme outliers.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between groupby().agg() and groupby().transform()?</div>
+  <div class="qa-a"><code>agg()</code> collapses the DataFrame to one row per group — used for summary tables. <code>transform()</code> returns a Series with the same index as the original DataFrame — used to add a group-level feature back to each row (e.g., city average salary per employee row).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: How do you detect and fix mixed data types in a column?</div>
+  <div class="qa-a">Run <code>df['col'].apply(type).value_counts()</code> to see mixed types. Fix by using <code>pd.to_numeric(df['col'], errors='coerce')</code> for numeric columns (non-numeric values become NaN), or <code>df['col'].astype(str)</code> to force everything to string. Investigate the NaN rows to understand the root cause.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What does df.describe() not show you?</div>
+  <div class="qa-a">By default, <code>describe()</code> only covers numeric columns. It misses: string/categorical columns (use <code>include='object'</code>), null counts (use <code>isnull().sum()</code>), outliers visually (use boxplot), data distribution shape (use histogram or skew/kurtosis), and correlations between columns (use <code>df.corr()</code>).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is ffill vs bfill, and when would you use each?</div>
+  <div class="qa-a"><strong>ffill (forward fill)</strong> propagates the last known value forward — use when the most recent observation is the best estimate (e.g., stock prices, sensor readings). <strong>bfill (backward fill)</strong> uses the next known value — use when future context is available and relevant. Both assume temporal ordering in your data.</div>
+</div>
+</div>
+
+</div><!-- end two-col -->
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ STEP 9 VISUALIZATION -->
+<div id="step9" class="section-title">
+  <span class="section-num">STEP 9</span> Visualization — See Before You Conclude
+  <span class="level-badge level-gold">🥇 Gold Level</span>
+</div>
+<div class="desc">Numbers lie. A plot never does. Visualization is not just pretty pictures — it is how a data scientist <strong>communicates findings</strong>, spots patterns missed by statistics, and builds trust with stakeholders. Always plot before you model.</div>
+
+<div class="subsection-title">Setup &amp; Style</div>
+<div class="code-block"><span class="cmt"># ── Import Libraries ─────────────────────────────────────────</span>
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cmt"># Set global figure size and style</span>
+plt<span class="kw">.rcParams[</span><span class="str">'figure.figsize'</span><span class="kw">]</span> = (<span class="num">10</span>, <span class="num">5</span>)   <span class="cmt"># Default size for all plots</span>
+sns<span class="kw">.set_theme(</span><span class="prm">style</span>=<span class="str">'whitegrid'</span><span class="kw">)</span>             <span class="cmt"># Clean white background with grid</span>
+sns<span class="kw">.set_palette(</span><span class="str">'husl'</span><span class="kw">)</span>                      <span class="cmt"># Colorblind-friendly palette</span>
+
+<span class="cmt"># Inline display in Jupyter</span>
+<span class="kw">%matplotlib</span> inline</div>
+
+<div class="subsection-title">Distribution Plots — Understand a Single Variable</div>
+<div class="two-col">
+<div>
+<div class="code-block"><span class="cmt"># ── Histogram — frequency of values ─────────────────────────</span>
+df[<span class="str">'age'</span>]<span class="kw">.hist(</span><span class="prm">bins</span>=<span class="num">30</span>, <span class="prm">edgecolor</span>=<span class="str">'black'</span><span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Age Distribution'</span><span class="kw">)</span>
+plt<span class="kw">.xlabel(</span><span class="str">'Age'</span><span class="kw">)</span>; plt<span class="kw">.ylabel(</span><span class="str">'Count'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># Seaborn histogram with KDE overlay</span>
+sns<span class="kw">.histplot(</span>df[<span class="str">'age'</span>], <span class="prm">bins</span>=<span class="num">30</span>, <span class="prm">kde</span>=<span class="str">True</span><span class="kw">)</span>
+<span class="cmt"># kde=True adds density curve on top</span></div>
+<div class="when-box green"><strong>✅ Use histogram when:</strong> Checking distribution shape (normal, skewed, bimodal). First plot you draw for any numeric column. Skewed right? Log-transform. Bimodal? Might be two populations.</div>
+</div>
+<div>
+<div class="code-block"><span class="cmt"># ── KDE Plot — smooth density curve ─────────────────────────</span>
+sns<span class="kw">.kdeplot(</span>df[<span class="str">'salary'</span>], <span class="prm">fill</span>=<span class="str">True</span><span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Salary Density'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># Compare distributions across groups</span>
+sns<span class="kw">.kdeplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'salary'</span>,
+           <span class="prm">hue</span>=<span class="str">'department'</span>, <span class="prm">fill</span>=<span class="str">True</span><span class="kw">)</span>
+<span class="cmt"># hue= overlays distributions per group</span></div>
+<div class="when-box blue"><strong>🔵 Use KDE when:</strong>You want a smooth probability density (no bin-size bias like histogram). Great for comparing two groups side-by-side on the same plot.</div>
+</div>
+</div>
+
+<div class="subsection-title">Box &amp; Violin Plots — Spot Outliers &amp; Spread</div>
+<div class="two-col">
+<div>
+<div class="code-block"><span class="cmt"># ── Box Plot — five-number summary + outliers ────────────────</span>
+sns<span class="kw">.boxplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'department'</span>, <span class="prm">y</span>=<span class="str">'salary'</span><span class="kw">)</span>
+plt<span class="kw">.xticks(</span><span class="prm">rotation</span>=<span class="num">45</span><span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Salary by Department'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># Single column box plot</span>
+df<span class="kw">.boxplot(</span><span class="prm">column</span>=<span class="str">'salary'</span><span class="kw">)</span>
+<span class="cmt"># Box = IQR, whiskers = 1.5×IQR, dots = outliers</span></div>
+<div class="when-box orange"><strong>⚠️ Use boxplot when:</strong>Checking for outliers per category. Comparing spread/median across groups. Dots outside the whiskers = outliers. Fast and clean for stakeholder presentations.</div>
+</div>
+<div>
+<div class="code-block"><span class="cmt"># ── Violin Plot — box + full distribution shape ──────────────</span>
+sns<span class="kw">.violinplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'department'</span>,
+              <span class="prm">y</span>=<span class="str">'salary'</span>, <span class="prm">inner</span>=<span class="str">'box'</span><span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Salary Distribution per Dept'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># inner='box' adds mini boxplot inside violin</span>
+<span class="cmt"># inner='quartile' shows quartile lines</span></div>
+<div class="when-box purple"><strong>🟣 Use violin when:</strong>You want both the outlier view AND the density shape per group. Wider = more data at that value. Better than boxplot when distribution is multimodal.</div>
+</div>
+</div>
+
+<div class="subsection-title">Bar &amp; Count Plots — Categorical Data</div>
+<div class="two-col">
+<div>
+<div class="code-block"><span class="cmt"># ── Count Plot — frequency of each category ─────────────────</span>
+sns<span class="kw">.countplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'city'</span>,
+             <span class="prm">order</span>=df[<span class="str">'city'</span>]<span class="kw">.value_counts().index</span><span class="kw">)</span>
+plt<span class="kw">.xticks(</span><span class="prm">rotation</span>=<span class="num">45</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+<span class="cmt"># order= sorts bars from most to least frequent</span></div>
+<div class="when-box green"><strong>✅ Use countplot when:</strong> Checking class imbalance in a classification target. Seeing which category dominates. If one bar is 10× taller, you have an imbalanced dataset problem.</div>
+</div>
+<div>
+<div class="code-block"><span class="cmt"># ── Bar Plot — mean (or agg) of numeric by category ─────────</span>
+sns<span class="kw">.barplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'department'</span>,
+           <span class="prm">y</span>=<span class="str">'salary'</span>, <span class="prm">estimator</span>=<span class="str">'mean'</span>,
+           <span class="prm">errorbar</span>=<span class="str">'sd'</span><span class="kw">)</span>       <span class="cmt"># Shows mean ± std deviation</span>
+plt<span class="kw">.title(</span><span class="str">'Avg Salary by Department'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span></div>
+<div class="when-box blue"><strong>🔵 Use barplot when:</strong>Comparing a numeric metric (avg, sum) across groups. Error bars show variability. Watch out — if bars are roughly equal height, the feature may not be useful.</div>
+</div>
+</div>
+
+<div class="subsection-title">Scatter &amp; Line Plots — Relationships &amp; Trends</div>
+<div class="two-col">
+<div>
+<div class="code-block"><span class="cmt"># ── Scatter Plot — relationship between 2 numeric cols ───────</span>
+sns<span class="kw">.scatterplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'experience'</span>,
+               <span class="prm">y</span>=<span class="str">'salary'</span>, <span class="prm">hue</span>=<span class="str">'department'</span>,
+               <span class="prm">alpha</span>=<span class="num">0.6</span><span class="kw">)</span>   <span class="cmt"># alpha = transparency for dense data</span>
+plt<span class="kw">.title(</span><span class="str">'Experience vs Salary'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># Add regression line</span>
+sns<span class="kw">.regplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'experience'</span>,
+           <span class="prm">y</span>=<span class="str">'salary'</span>, <span class="prm">scatter_kws</span>={<span class="str">'alpha'</span>:<span class="num">0.4</span>}<span class="kw">)</span></div>
+<div class="when-box teal"><strong>🔵 Use scatter when:</strong>Checking if two variables are correlated before building a model. See clusters, outliers, or non-linear relationships. Dense cloud = weak correlation. Clear diagonal = strong.</div>
+</div>
+<div>
+<div class="code-block"><span class="cmt"># ── Line Plot — trends over time ─────────────────────────────</span>
+sns<span class="kw">.lineplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'month'</span>,
+            <span class="prm">y</span>=<span class="str">'revenue'</span>, <span class="prm">hue</span>=<span class="str">'region'</span><span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Monthly Revenue by Region'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># With confidence interval shaded (default)</span>
+sns<span class="kw">.lineplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'date'</span>,
+            <span class="prm">y</span>=<span class="str">'sales'</span>, <span class="prm">errorbar</span>=<span class="str">'ci'</span><span class="kw">)</span></div>
+<div class="when-box green"><strong>✅ Use lineplot when:</strong>Time-series or any ordered sequence. Revenue over months, stock prices, sensor readings. Slope tells the story — rising, falling, seasonal, flat.</div>
+</div>
+</div>
+
+<div class="subsection-title">Correlation &amp; Heatmap — The Most Powerful EDA Tool</div>
+<div class="code-block"><span class="cmt"># ── Correlation Matrix ───────────────────────────────────────</span>
+corr = df<span class="kw">.corr(</span><span class="prm">numeric_only</span>=<span class="str">True</span><span class="kw">)</span>         <span class="cmt"># Pearson correlation: -1 to +1</span>
+corr_spearman = df<span class="kw">.corr(</span><span class="prm">method</span>=<span class="str">'spearman'</span><span class="kw">)</span>  <span class="cmt"># Spearman: for non-linear or ordinal</span>
+corr_kendall  = df<span class="kw">.corr(</span><span class="prm">method</span>=<span class="str">'kendall'</span><span class="kw">)</span>   <span class="cmt"># Kendall: robust, small samples</span>
+
+<span class="cmt"># ── Heatmap — visualize correlation matrix ───────────────────</span>
+plt<span class="kw">.figure(</span><span class="prm">figsize</span>=(<span class="num">12</span>, <span class="num">8</span>)<span class="kw">)</span>
+sns<span class="kw">.heatmap(</span>
+    corr,
+    <span class="prm">annot</span>=<span class="str">True</span>,          <span class="cmt"># Show values inside cells</span>
+    <span class="prm">fmt</span>=<span class="str">'.2f'</span>,            <span class="cmt"># 2 decimal places</span>
+    <span class="prm">cmap</span>=<span class="str">'coolwarm'</span>,      <span class="cmt"># Red=positive, Blue=negative correlation</span>
+    <span class="prm">vmin</span>=-<span class="num">1</span>, <span class="prm">vmax</span>=<span class="num">1</span>,      <span class="cmt"># Fix scale to -1 to 1</span>
+    <span class="prm">mask</span>=<span class="fn">np</span><span class="kw">.triu(</span><span class="fn">np</span><span class="kw">.ones_like(</span>corr, <span class="prm">dtype</span>=<span class="str">bool</span><span class="kw">))</span>  <span class="cmt"># Show lower triangle only</span>
+<span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'Feature Correlation Heatmap'</span><span class="kw">)</span>
+plt<span class="kw">.tight_layout()</span>
+plt<span class="kw">.show()</span>
+
+<span class="cmt"># ── Find highly correlated feature pairs (threshold) ─────────</span>
+threshold = <span class="num">0.85</span>
+upper_tri = corr<span class="kw">.where(</span>
+    <span class="fn">np</span><span class="kw">.triu(</span><span class="fn">np</span><span class="kw">.ones(</span>corr<span class="kw">.shape)</span>, <span class="prm">k</span>=<span class="num">1</span><span class="kw">)</span><span class="kw">.astype(</span><span class="str">bool</span><span class="kw">)</span>
+<span class="kw">)</span>
+to_drop = [<span class="prm">col</span> <span class="kw">for</span> col <span class="kw">in</span> upper_tri.columns
+           <span class="kw">if</span> <span class="fn">any</span>(upper_tri[col]<span class="kw">.abs()</span> > threshold)]
+<span class="cmt"># to_drop = columns with >0.85 correlation — candidates for removal</span>
+
+<span class="cmt"># ── Pairplot — scatter matrix of all numeric pairs ────────────</span>
+sns<span class="kw">.pairplot(</span>df, <span class="prm">hue</span>=<span class="str">'target_col'</span>, <span class="prm">diag_kind</span>=<span class="str">'kde'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+<span class="cmt"># diag_kind='kde' shows density on diagonal instead of histogram</span>
+<span class="cmt"># hue= colors by class — see if classes are separable</span></div>
+
+<div class="subsection-title">Multi-variable &amp; Advanced Plots</div>
+<div class="two-col">
+<div>
+<div class="code-block"><span class="cmt"># ── Facet Grid — small multiples ─────────────────────────────</span>
+g = sns<span class="kw">.FacetGrid(</span>df, <span class="prm">col</span>=<span class="str">'department'</span>,
+                  <span class="prm">col_wrap</span>=<span class="num">3</span>, <span class="prm">height</span>=<span class="num">3</span><span class="kw">)</span>
+g<span class="kw">.map(</span>sns<span class="kw">.histplot</span>, <span class="str">'salary'</span><span class="kw">)</span>
+g<span class="kw">.set_titles(</span><span class="str">'{col_name}'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+<span class="cmt"># Creates one histogram per department in a grid</span>
+
+<span class="cmt"># ── Pie / Donut — proportion of categories ───────────────────</span>
+df[<span class="str">'city'</span>]<span class="kw">.value_counts()</span><span class="kw">.plot.pie(</span>
+    <span class="prm">autopct</span>=<span class="str">'%1.1f%%'</span>, <span class="prm">startangle</span>=<span class="num">90</span><span class="kw">)</span>
+plt<span class="kw">.ylabel(</span><span class="str">''</span><span class="kw">)</span>
+plt<span class="kw">.show()</span></div>
+</div>
+<div>
+<div class="code-block"><span class="cmt"># ── Subplots — multiple plots in one figure ───────────────────</span>
+fig, axes = plt<span class="kw">.subplots(</span><span class="num">1</span>, <span class="num">2</span>, <span class="prm">figsize</span>=(<span class="num">14</span>, <span class="num">5</span>)<span class="kw">)</span>
+
+sns<span class="kw">.histplot(</span>df[<span class="str">'salary'</span>], <span class="prm">ax</span>=axes[<span class="num">0</span>], <span class="prm">kde</span>=<span class="str">True</span><span class="kw">)</span>
+axes[<span class="num">0</span>]<span class="kw">.set_title(</span><span class="str">'Salary Distribution'</span><span class="kw">)</span>
+
+sns<span class="kw">.boxplot(</span><span class="prm">data</span>=df, <span class="prm">x</span>=<span class="str">'dept'</span>,
+           <span class="prm">y</span>=<span class="str">'salary'</span>, <span class="prm">ax</span>=axes[<span class="num">1</span>]<span class="kw">)</span>
+axes[<span class="num">1</span>]<span class="kw">.set_title(</span><span class="str">'Salary by Dept'</span><span class="kw">)</span>
+
+plt<span class="kw">.tight_layout()</span>           <span class="cmt"># Prevent overlapping labels</span>
+plt<span class="kw">.show()</span></div>
+</div>
+</div>
+
+<div class="subsection-title">Skewness &amp; Statistical Check</div>
+<div class="code-block"><span class="cmt"># ── Skewness & Kurtosis ──────────────────────────────────────</span>
+df<span class="kw">.skew(</span><span class="prm">numeric_only</span>=<span class="str">True</span><span class="kw">)</span>          <span class="cmt"># >1 = right skewed, <-1 = left skewed, ~0 = normal</span>
+df<span class="kw">.kurt(</span><span class="prm">numeric_only</span>=<span class="str">True</span><span class="kw">)</span>          <span class="cmt"># High kurtosis = heavy tails (many outliers)</span>
+
+<span class="cmt"># ── Skew interpretation ──────────────────────────────────────</span>
+<span class="cmt"># skew ~0         → symmetric (normal)             → StandardScaler OK</span>
+<span class="cmt"># skew > 1        → right skewed (long right tail) → log/sqrt transform</span>
+<span class="cmt"># skew < -1       → left skewed (long left tail)   → reflect + log</span>
+
+<span class="cmt"># ── QQ Plot — check normality visually ───────────────────────</span>
+<span class="kw">import</span> scipy.stats <span class="kw">as</span> stats
+stats<span class="kw">.probplot(</span>df[<span class="str">'salary'</span>], <span class="prm">dist</span>=<span class="str">'norm'</span>, <span class="prm">plot</span>=plt<span class="kw">)</span>
+plt<span class="kw">.title(</span><span class="str">'QQ Plot — Salary'</span><span class="kw">)</span>
+plt<span class="kw">.show()</span>
+<span class="cmt"># Points on the diagonal line = normally distributed</span>
+<span class="cmt"># Curved S-shape = skewed data</span></div>
+
+<table class="method-table">
+  <thead><tr><th>Plot Type</th><th>Use Case</th><th>Library</th><th>When to Avoid</th></tr></thead>
+  <tbody>
+    <tr><td>Histogram</td><td>Distribution shape of 1 numeric column</td><td>sns.histplot / df.hist()</td><td>Categorical data</td></tr>
+    <tr><td>KDE Plot</td><td>Smooth density, compare 2 groups</td><td>sns.kdeplot</td><td>Small samples (&lt;30 rows)</td></tr>
+    <tr><td>Box Plot</td><td>Outliers + spread per group</td><td>sns.boxplot</td><td>When distribution shape matters more</td></tr>
+    <tr><td>Violin Plot</td><td>Box + shape combined per group</td><td>sns.violinplot</td><td>Too many categories (&gt;8)</td></tr>
+    <tr><td>Count Plot</td><td>Frequency of categories</td><td>sns.countplot</td><td>Numeric continuous data</td></tr>
+    <tr><td>Bar Plot</td><td>Avg/sum of numeric by category</td><td>sns.barplot</td><td>When you need full distribution</td></tr>
+    <tr><td>Scatter Plot</td><td>Relationship between 2 numeric</td><td>sns.scatterplot</td><td>Millions of points (use hexbin)</td></tr>
+    <tr><td>Line Plot</td><td>Trends over time / ordered sequence</td><td>sns.lineplot</td><td>Unordered / categorical x-axis</td></tr>
+    <tr><td>Heatmap</td><td>Correlation matrix, confusion matrix</td><td>sns.heatmap</td><td>Too many features (&gt;20) — unreadable</td></tr>
+    <tr><td>Pairplot</td><td>All pairwise scatters in one view</td><td>sns.pairplot</td><td>More than 6–7 columns — too slow</td></tr>
+  </tbody>
+</table>
+
+<div class="pro-tip"><strong>💡 Pro Tip — EDA Plot Order:</strong> (1) Histogram every numeric column → spot skew/outliers. (2) Countplot every categorical column → spot imbalance. (3) Heatmap → spot multicollinearity. (4) Scatter/boxplot target vs features → find useful features. (5) Pairplot → quick overview of all relationships.</div>
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ Q&A -->
+<div id="qa" class="section-title">
+  <span class="section-num">Q&amp;A</span> Common EDA Interview Questions
+</div>
+
+<div class="two-col">
+
+<div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between df.isnull() and df.isna()?</div>
+  <div class="qa-a">They are identical — <code>isna()</code> is an alias for <code>isnull()</code>. Both return a boolean DataFrame where True means the value is NaN or None. Use whichever is clearer in context.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When would you use mean vs median to fill missing values?</div>
+  <div class="qa-a">Use <strong>mean</strong> when the data is normally distributed (symmetric, no heavy outliers). Use <strong>median</strong> when the data is skewed or has outliers — the median is robust and won't be pulled by extremes. For categorical columns, always use <strong>mode</strong>.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between dropna(axis=0) and dropna(axis=1)?</div>
+  <div class="qa-a"><code>axis=0</code> drops rows (default). <code>axis=1</code> drops columns. Think of it this way: axis=0 goes down (rows), axis=1 goes across (columns).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When should you use One-Hot Encoding vs Label Encoding?</div>
+  <div class="qa-a">Use <strong>One-Hot Encoding</strong> for nominal categories (no natural order: city, color, gender) — it avoids imposing a false numeric relationship. Use <strong>Label Encoding</strong> for ordinal categories (Low &lt; Mid &lt; High) — the integer order is meaningful. Never label-encode nominal data for linear models.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the IQR method for outlier detection?</div>
+  <div class="qa-a">IQR = Q3 − Q1. Values below Q1 − 1.5×IQR or above Q3 + 1.5×IQR are flagged as outliers. This method is robust and works well on non-normal distributions. It's the first-choice method in most EDA scenarios.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What's the difference between pd.cut() and pd.qcut()?</div>
+  <div class="qa-a"><code>pd.cut()</code> creates equal-width bins (fixed ranges). <code>pd.qcut()</code> creates equal-frequency bins (each bin has ≈ same number of rows). Use <code>pd.cut()</code> when bin ranges are domain-meaningful (age brackets), and <code>pd.qcut()</code> when you want balanced class distribution.</div>
+</div>
+</div>
+
+<div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is data leakage and how do you prevent it during scaling?</div>
+  <div class="qa-a">Data leakage occurs when information from test data influences your model during training. To prevent it, always <code>fit()</code> your scaler only on training data, then use <code>transform()</code> on both train and test. Use <code>sklearn.pipeline.Pipeline</code> to enforce this automatically.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: When would you use RobustScaler over StandardScaler?</div>
+  <div class="qa-a">Use <strong>RobustScaler</strong> when your data has significant outliers that you cannot remove. It scales using median and IQR instead of mean and std, making it resistant to extreme values. Use <strong>StandardScaler</strong> when the data is roughly normal with no extreme outliers.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is the difference between groupby().agg() and groupby().transform()?</div>
+  <div class="qa-a"><code>agg()</code> collapses the DataFrame to one row per group — used for summary tables. <code>transform()</code> returns a Series with the same index as the original DataFrame — used to add a group-level feature back to each row (e.g., city average salary per employee row).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: How do you detect and fix mixed data types in a column?</div>
+  <div class="qa-a">Run <code>df['col'].apply(type).value_counts()</code> to see mixed types. Fix by using <code>pd.to_numeric(df['col'], errors='coerce')</code> for numeric columns (non-numeric values become NaN), or <code>df['col'].astype(str)</code> to force everything to string. Investigate the NaN rows to understand the root cause.</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What does df.describe() not show you?</div>
+  <div class="qa-a">By default, <code>describe()</code> only covers numeric columns. It misses: string/categorical columns (use <code>include='object'</code>), null counts (use <code>isnull().sum()</code>), outliers visually (use boxplot), data distribution shape (use histogram or skew/kurtosis), and correlations between columns (use <code>df.corr()</code>).</div>
+</div>
+<div class="qa-block">
+  <div class="qa-q">Q: What is ffill vs bfill, and when would you use each?</div>
+  <div class="qa-a"><strong>ffill (forward fill)</strong> propagates the last known value forward — use when the most recent observation is the best estimate (e.g., stock prices, sensor readings). <strong>bfill (backward fill)</strong> uses the next known value — use when future context is available and relevant. Both assume temporal ordering in your data.</div>
+</div>
+</div>
+
+</div><!-- end two-col Q&A -->
+
+<hr/>
+
+<!-- ══════════════════════════════════════════════ CRITICAL THINKING -->
+<div id="thinking" class="section-title">
+  <span class="section-num">🧠</span> Critical Thinking — How a Real Data Scientist Reasons
+</div>
+<div class="desc">These are the questions that separate a <strong>5-year experienced analyst from a fresher</strong>. The interviewer is not checking if you know the code — they're checking <em>how you think under ambiguity</em>, how you communicate trade-offs, and whether you make decisions grounded in business reality, not just textbook rules.</div>
+
+<style>
+  .thinking-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .thinking-q {
+    background: var(--header-bg);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    border-bottom: 2px solid var(--pink);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .thinking-q .t-icon {
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .thinking-a {
+    padding: 16px 20px;
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    background: #fff;
+    line-height: 1.75;
+  }
+  .thinking-a .answer-label {
+    font-weight: 700;
+    color: var(--pink);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .thinking-a strong { color: var(--text); }
+  .thinking-a .signal {
+    background: var(--pink-light);
+    border-left: 3px solid var(--pink);
+    padding: 8px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+    font-size: 0.83rem;
+    color: var(--pink);
+    font-weight: 600;
+  }
+</style>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> You open a new dataset. 40% of the values in a critical column — customer age — are missing. What do you do?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    First, I ask <strong>why</strong> they are missing — is it random (MCAR), related to other columns (MAR), or systematically absent (MNAR)? I'd cross-check: are the missing ages clustered in a specific region, product, or time period? If missing age correlates with, say, mobile users vs desktop, that is not random — it is structural, and filling with mean would introduce bias. If the missingness is truly random, I'd impute using median (age tends to be skewed). But if 40% is missing and the pattern is systematic, I would create a <strong>flag column</strong> <code>age_is_missing = 1/0</code> and let the model learn from the absence itself. The worst thing you can do is blindly impute without understanding why data is missing.
+    <div class="signal">🎯 Signal: Candidate checks for MCAR/MAR/MNAR — not just runs fillna()</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> Your heatmap shows two features — 'total_spend' and 'avg_spend_per_visit' — have a 0.97 correlation. Do you drop one?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    High correlation (multicollinearity) is a problem for <strong>linear models</strong> (it inflates coefficient variance, making interpretations unreliable) but it is <strong>not a problem for tree-based models</strong> like Random Forest or XGBoost — they handle it naturally. So my first question is: what model am I building? If it's logistic regression, I drop one — I'd pick the one that has higher business interpretability (avg_spend_per_visit is more intuitive than total_spend if customers visit at different frequencies). If it's a tree model, I keep both and let feature importance tell me what to do later. I never drop features blindly based on correlation alone.
+    <div class="signal">🎯 Signal: Candidate connects the decision to the downstream model type — not a blanket rule</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> You find extreme outliers in salary data — some values are 10× the median. The business says "don't remove them, those are real." What do you do?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    If they're real, I don't remove them — but I do <strong>handle their influence</strong>. First I validate they're real (not a data entry error — $900,000 vs $90,000). If confirmed, I consider three approaches: (1) <strong>Log-transform the salary column</strong> — compresses the range, reduces outlier dominance, keeps all rows. (2) <strong>Winsorize</strong> — cap at the 99th percentile, so extreme values stay in but don't dominate. (3) <strong>RobustScaler</strong> if scaling is needed — it uses median/IQR so outliers don't skew the scaling. I'd also segment the model: maybe high-salary customers need a separate model or a flag feature like <code>is_high_earner</code>. The business saying "they're real" is actually useful signal — high spenders might behave very differently and deserve their own treatment.
+    <div class="signal">🎯 Signal: Candidate treats outliers as potential signal, not just noise to remove</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> A stakeholder says "just normalize all the columns before modeling." Do you follow that instruction?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    Not blindly. Normalization matters for distance-based algorithms (KNN, SVM, neural networks) and gradient descent (linear/logistic regression). But for <strong>tree-based models</strong> (Random Forest, XGBoost, Decision Trees), scaling has zero impact — trees split on relative thresholds, not absolute values. I'd explain this to the stakeholder: if we're using a tree model, normalization wastes time and adds no value. More importantly, I'd ask: are there outliers in these columns? If yes, StandardScaler will be distorted by those outliers — I'd use RobustScaler or MinMax + Winsorize first. Blindly normalizing without understanding your model and data distribution is a shortcut that can actually hurt you.
+    <div class="signal">🎯 Signal: Candidate pushes back with reasoning — shows model awareness, not just compliance</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> Your EDA shows the target variable (churn: yes/no) is 95% "no" and only 5% "yes." How does this affect your EDA and modeling decisions?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    This is a classic <strong>class imbalance</strong> problem — and it changes everything. A model that always predicts "no churn" gets 95% accuracy but is completely useless. In EDA, I'd immediately flag this with a countplot and note it in my data summary. I'd also look at: do the churned customers (5%) have distinct patterns in spend, tenure, or complaints? Are they concentrated in a region or product? For modeling, I'd choose metrics that handle imbalance — <strong>Precision-Recall AUC, F1-score, or ROC-AUC</strong> instead of raw accuracy. Strategies include: SMOTE (oversample minority), undersampling majority, or using <code>class_weight='balanced'</code> in sklearn models. I'd also make sure not to scale/encode after train-test split — and the split itself should be <strong>stratified</strong> to preserve the 5/95 ratio in both train and test sets.
+    <div class="signal">🎯 Signal: Candidate connects class imbalance to metric choice, splitting strategy, and modeling — not just mentions it</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> You're doing EDA and you discover a column that has 80% unique values and is of type 'object.' What do you do with it?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    80% unique values in a string column is a huge red flag. It's likely a <strong>high-cardinality identifier</strong> — customer ID, email, product description, free-text comment. First I inspect a sample: <code>df['col'].sample(10)</code>. If it's a unique identifier (customer ID), it's useless as a feature — I'd use it as a join key or index, not for modeling. If it's a category that has high cardinality (e.g., job title with 1,000 values), One-Hot Encoding would explode the feature space. Instead, I'd consider: <strong>frequency encoding</strong> (replace each category with its count), <strong>target encoding</strong> (replace with mean of target per category — but only on train set to avoid leakage), or grouping rare categories into "Other." If it's free text (customer reviews), that is NLP territory — TF-IDF, embeddings, or sentiment score extraction.
+    <div class="signal">🎯 Signal: Candidate diagnoses the column type before deciding — not a blanket "drop it" or "encode it"</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> Two junior analysts disagree — one says "drop all rows with missing values", the other says "fill everything with mean." Who is right and how do you resolve it?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    Neither is automatically right — both are defaults, and defaults are dangerous without understanding the data. I'd bring them back to three questions: <strong>(1) How much data is missing?</strong> If 0.5% is missing, dropping rows is fine. If 30% is missing, you've destroyed your dataset. <strong>(2) Is the missingness random or structured?</strong> If patients with severe illness are more likely to have missing lab results, dropping those rows deletes your most important cases — and filling with mean hides the severity entirely. <strong>(3) What is the column's role in the model?</strong> If it's the target, you cannot fill it — those rows must be dropped or set aside. The real answer is: handle each column individually based on its type, % missing, and missingness pattern. The discipline of EDA is making justified decisions, not applying global rules.
+    <div class="signal">🎯 Signal: Candidate reframes the debate around evidence — shows leadership and structured thinking</div>
+  </div>
+</div>
+
+<div class="thinking-block">
+  <div class="thinking-q"><span class="t-icon">Situation</span> You notice that after you clean the data, the model performs worse than before cleaning. Why might this happen?</div>
+  <div class="thinking-a">
+    <span class="answer-label">How a senior analyst thinks →</span>
+    This is a crucial moment — it tells you that the "noise" you removed was actually <strong>signal</strong>. Several things could have happened: (1) <strong>Outliers carried information</strong> — in fraud detection, the 0.1% extreme transactions are precisely the fraud cases. Removing them destroyed the signal. (2) <strong>Filling missing values introduced bias</strong> — if missingness was correlated with the target (e.g., people with missing income tend to churn more), filling with median erased that correlation. (3) <strong>You dropped columns that, despite being dirty, were predictive</strong> — even a messy column with 30% nulls can be useful if the non-null portion is highly correlated with the target. (4) <strong>Scaling was applied to a tree model</strong> — no impact but adds pipeline complexity. I'd use version control on my preprocessing steps and systematically A/B test which cleaning steps help vs hurt.
+    <div class="signal">🎯 Signal: Candidate doesn't panic — they reason through what cleaning step could have removed signal</div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+</body>
+</html>
